@@ -34,6 +34,8 @@ def main() -> int:
     import torch
 
     torch.set_num_threads(2)
+    print("plumbing check only: 24 episodes, 1 epoch, untrained model")
+    print("quality metrics below are meaningless by construction; see BENCHMARK.md")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "data"
         cfg = DatasetConfig(
