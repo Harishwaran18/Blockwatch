@@ -1,0 +1,122 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blockwatch-mmwave"
+version = "0.1.0"
+description = "Proactive 28 GHz mmWave blockage prediction and beam-failure avoidance: paired-data generator, RF/camera predictors, and a link-level policy layer."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "BlockWatch contributors" }]
+maintainers = [{ name = "BlockWatch contributors" }]
+keywords = [
+  "mmwave",
+  "28-ghz",
+  "beam-management",
+  "blockage-prediction",
+  "beam-failure-recovery",
+  "urllc",
+  "deepsense6g",
+  "wireless",
+  "machine-learning",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Telecommunications Industry",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Communications",
+]
+dependencies = [
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "torch>=2.0",
+  "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.6"]
+deepsense = ["pillow>=9.0"]
+carla = ["carla>=0.9.13"]
+sionna = ["sionna>=0.15"]
+dev = [
+  "build>=1.0",
+  "imageio>=2.31",
+  "imageio-ffmpeg>=0.4.9",
+  "matplotlib>=3.6",
+  "pillow>=9.0",
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/Harishwaran18/Blockwatch"
+Documentation = "https://github.com/Harishwaran18/Blockwatch/tree/main/docs"
+Issues = "https://github.com/Harishwaran18/Blockwatch/issues"
+Changelog = "https://github.com/Harishwaran18/Blockwatch/blob/main/CHANGELOG.md"
+Benchmark = "https://github.com/Harishwaran18/Blockwatch/blob/main/BENCHMARK.md"
+
+[project.scripts]
+blockwatch = "blockwatch.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blockwatch"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/blockwatch",
+  "tests",
+  "docs",
+  "scripts",
+  "examples",
+  "README.md",
+  "PLAN.md",
+  "BENCHMARK.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["E501", "B905", "RUF012", "RUF005", "RUF046"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"src/blockwatch/_compat.py" = ["UP"]
+"src/blockwatch/data/dataset.py" = ["RUF001"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = [
+  "slow: long-running tests (deselect with '-m \"not slow\"')",
+  "carla: requires a CARLA server",
+  "sionna: requires Sionna RT",
+  "network: requires network access",
+]
+
+[tool.coverage.run]
+source = ["blockwatch"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

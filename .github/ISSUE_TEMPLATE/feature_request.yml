@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a model, scenario, metric or integration.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What would you build, and how would it be validated?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [generator, features, model, policy, deepsense, docs, ci]
+    validations:
+      required: true
