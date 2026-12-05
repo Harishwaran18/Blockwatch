@@ -9,7 +9,7 @@ description = "Proactive 28 GHz mmWave blockage prediction and beam-failure avoi
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "BlockWatch contributors" }]
 maintainers = [{ name = "BlockWatch contributors" }]
 keywords = [
@@ -30,10 +30,10 @@ classifiers = [
   "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Communications",
 ]
@@ -90,7 +90,7 @@ include = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -100,6 +100,7 @@ ignore = ["E501", "B905", "RUF012", "RUF005", "RUF046"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011"]
 "src/blockwatch/_compat.py" = ["UP"]
+"src/blockwatch/data/dataset.py" = ["RUF001"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"

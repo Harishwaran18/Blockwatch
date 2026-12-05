@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 
 
@@ -100,7 +102,7 @@ def expected_calibration_error(y, probs, bins: int = 10) -> float:
     y, p = _as_arrays(y, probs)
     edges = np.linspace(0.0, 1.0, bins + 1)
     ece = 0.0
-    for lo, hi in zip(edges[:-1], edges[1:]):
+    for lo, hi in itertools.pairwise(edges):
         mask = (p >= lo) & (p < hi if hi < 1.0 else p <= hi)
         if not np.any(mask):
             continue

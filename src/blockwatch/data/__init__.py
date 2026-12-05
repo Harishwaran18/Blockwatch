@@ -12,11 +12,11 @@ from .features import (
 
 __all__ = [
     "GeneratedDataset",
-    "generate_dataset",
     "WindowIndex",
     "build_window_index",
     "features_from_snr",
     "gather_windows",
+    "generate_dataset",
     "make_loader",
     "window_labels",
 ]

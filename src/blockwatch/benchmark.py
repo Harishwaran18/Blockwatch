@@ -506,9 +506,7 @@ def _write_markdown(results: dict, path: Path) -> None:
     dt_ms = float(results["dataset"].get("sample_period_ms", 5.0))
     add("## 1. Lead-time curves (RF-only and fused)")
     add("")
-    add(
-        "| Model | Lead (ms) | Event TPR | Chance TPR | Window TPR | Window FPR | AUC | FA / min |"
-    )
+    add("| Model | Lead (ms) | Event TPR | Chance TPR | Window TPR | Window FPR | AUC | FA / min |")
     add("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for arch, runs in results["per_arch"].items():
         leads = sorted(runs[0]["per_lead"], key=float)
@@ -519,9 +517,7 @@ def _write_markdown(results: dict, path: Path) -> None:
             fpr = [r["per_lead"][lead]["window_fpr"] for r in runs]
             auc = [r["per_lead"][lead]["auc"] for r in runs]
             fa = [r["per_lead"][lead]["false_alarms_per_min"] for r in runs]
-            chance = [
-                1.0 - (1.0 - f) ** max(1, int(np.ceil(lead_ms / dt_ms))) for f in fpr
-            ]
+            chance = [1.0 - (1.0 - f) ** max(1, int(np.ceil(lead_ms / dt_ms))) for f in fpr]
             add(
                 f"| {ARCH_LABEL[arch]} | {lead_ms:.0f} | "
                 f"{np.mean(etpr):.3f} ± {np.std(etpr):.3f} | "

@@ -85,11 +85,7 @@ def build_window_index(
         n = dataset.episodes[ep]["n_samples"]
         events = dataset.events(ep)
         atten = dataset.episode_atten(ep)
-        mask = (
-            valid_mask(atten, events, dt, refractory_ms)
-            if valid_only
-            else np.ones(n, bool)
-        )
+        mask = valid_mask(atten, events, dt, refractory_ms) if valid_only else np.ones(n, bool)
         t_idx = np.arange(history - 1, n, stride)
         t_idx = t_idx[mask[t_idx]]
         if t_idx.size == 0:
@@ -119,9 +115,7 @@ def build_window_index(
                 ends.append(np.concatenate(tt))
                 leads.append(np.concatenate(ll))
     if not eps:
-        return WindowIndex(
-            np.zeros(0, np.int32), np.zeros(0, np.int32), np.zeros(0, np.float32)
-        )
+        return WindowIndex(np.zeros(0, np.int32), np.zeros(0, np.int32), np.zeros(0, np.float32))
     index = WindowIndex(np.concatenate(eps), np.concatenate(ends), np.concatenate(leads))
     if max_windows is not None and len(index) > max_windows:
         keep = rng.choice(len(index), size=max_windows, replace=False)
@@ -236,7 +230,10 @@ class WindowTensorDataset:
             if imgs is None:
                 item["images"] = np.zeros((self.frame_idx.shape[1], 3, 48, 48), dtype=np.float32)
             else:
-                frames = np.asarray(imgs[rec["img_offset"] + self.frame_idx[i]], dtype=np.float32) / 255.0
+                frames = (
+                    np.asarray(imgs[rec["img_offset"] + self.frame_idx[i]], dtype=np.float32)
+                    / 255.0
+                )
                 item["images"] = np.transpose(frames, (0, 3, 1, 2))
         return item
 

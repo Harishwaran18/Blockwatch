@@ -27,7 +27,7 @@ from ..config import DatasetConfig, config_hash, to_dict
 from ..labeling import BlockageEvent
 from ..simulate import Episode, simulate_episode
 
-__all__ = ["GeneratedDataset", "generate_dataset", "GENERATOR_VERSION"]
+__all__ = ["GENERATOR_VERSION", "GeneratedDataset", "generate_dataset"]
 
 GENERATOR_VERSION = "0.1.0"
 
@@ -250,7 +250,10 @@ def generate_dataset(
     splits = _split_labels(n, cfg.splits, cfg.scenario.seed)
 
     snr_mm = np.lib.format.open_memmap(
-        out / "snr.f32.npy", mode="w+", dtype=np.float32, shape=(n * n_samples, cfg.scenario.n_beams)
+        out / "snr.f32.npy",
+        mode="w+",
+        dtype=np.float32,
+        shape=(n * n_samples, cfg.scenario.n_beams),
     )
     atten_mm = np.lib.format.open_memmap(
         out / "atten.f32.npy", mode="w+", dtype=np.float32, shape=(n * n_samples,)
@@ -331,9 +334,7 @@ def generate_dataset(
         "n_samples": n * n_samples,
         "n_frames": n * n_frames if cfg.render.enabled else 0,
         "image_size": [cfg.render.height, cfg.render.width] if cfg.render.enabled else None,
-        "splits": {
-            s: sum(1 for x in splits if x == s) for s in ("train", "val", "test")
-        },
+        "splits": {s: sum(1 for x in splits if x == s) for s in ("train", "val", "test")},
         "labels": {
             "n_events": n_events,
             "positive_episodes": n_pos,
@@ -352,9 +353,10 @@ def _dataset_card(manifest: dict) -> str:
     ph = cfg["physics"]
     sc = cfg["scenario"]
     lab = cfg["labels"]
-    return f"""# Dataset card — {manifest['name']}
+    return (
+        f"""# Dataset card — {manifest["name"]}
 
-> **Provenance: `{manifest['provenance']['kind']}` (synthetic).** This dataset is
+> **Provenance: `{manifest["provenance"]["kind"]}` (synthetic).** This dataset is
 > produced by the BlockWatch analytic 28 GHz simulator. It is not a measurement
 > dataset and must never be pooled with DeepSense 6G or any other real data.
 
@@ -362,51 +364,55 @@ def _dataset_card(manifest: dict) -> str:
 
 | Field | Value |
 | --- | --- |
-| Generator | blockwatch {manifest['generator']['version']} |
-| Created (UTC) | {manifest['created_utc']} |
-| Config hash | `{manifest['config_hash']}` |
-| Episodes | {manifest['n_episodes']} ({manifest['splits']}) |
-| Beams | {manifest['n_beams']} |
-| Carrier | {manifest['carrier_ghz']} GHz, {ph['bandwidth_mhz']} MHz |
-| Sampling | {manifest['sample_period_ms']} ms per beam-SNR sample |
-| Episode length | {manifest['duration_ms']} ms |
-| Camera | {manifest['image_size']} RGB @ {cfg['render']['frame_period_ms']:.2f} ms |
-| Events | {manifest['labels']['n_events']} onsets, {manifest['labels']['positive_episodes']} positive episodes |
-| Median event duration | {manifest['labels']['median_duration_ms']:.0f} ms |
+| Generator | blockwatch {manifest["generator"]["version"]} |
+| Created (UTC) | {manifest["created_utc"]} |
+| Config hash | `{manifest["config_hash"]}` |
+| Episodes | {manifest["n_episodes"]} ({manifest["splits"]}) |
+| Beams | {manifest["n_beams"]} |
+| Carrier | {manifest["carrier_ghz"]} GHz, {ph["bandwidth_mhz"]} MHz |
+| Sampling | {manifest["sample_period_ms"]} ms per beam-SNR sample |
+| Episode length | {manifest["duration_ms"]} ms |
+| Camera | {manifest["image_size"]} RGB @ {cfg["render"]["frame_period_ms"]:.2f} ms |
+| Events | {manifest["labels"]["n_events"]} onsets, {manifest["labels"]["positive_episodes"]} positive episodes |
+| Median event duration | {manifest["labels"]["median_duration_ms"]:.0f} ms |
 
 ## Scene
 
-* gNB height {ph['bs_height_m']} m (street-level small cell), UE height {ph['ue_height_m']} m.
-* Link distance {ph['distance_m']} m; one LOS path plus ground and facade reflections.
-* Blockers: pedestrians ({sc['crossing_prob']:.0%}), vehicles ({sc['vehicle_prob']:.0%}),
-  parallel walkers ({sc['parallel_prob']:.0%}), none ({sc['no_blocker_prob']:.0%}).
+* gNB height {ph["bs_height_m"]} m (street-level small cell), UE height {ph["ue_height_m"]} m.
+* Link distance {ph["distance_m"]} m; one LOS path plus ground and facade reflections.
+* Blockers: pedestrians ({sc["crossing_prob"]:.0%}), vehicles ({sc["vehicle_prob"]:.0%}),
+  parallel walkers ({sc["parallel_prob"]:.0%}), none ({sc["no_blocker_prob"]:.0%}).
 * Camera: roadside view of the crossing zone (see `docs/limitations.md`).
 
 ## Channel model
 
 Separable 2-D Fresnel aperture model over a rectangular blocker
-(`E = 1 - (j/2) I_x I_y`), with 20–{ph['mp_floor_db'][1]:.0f} dB residual
-multipath floor, Rician fading (K = {ph['k_factor_db']} dB), lognormal
-shadowing (σ = {ph['shadowing_sigma_db']} dB), {ph['quant_db']} dB quantisation
-and {ph['dropout_prob']:.1%} stale-measurement dropouts.
+(`E = 1 - (j/2) I_x I_y`), with 20–{ph["mp_floor_db"][1]:.0f} dB residual
+multipath floor, Rician fading (K = {ph["k_factor_db"]} dB), lognormal
+shadowing (σ = {ph["shadowing_sigma_db"]} dB), {ph["quant_db"]} dB quantisation
+and {ph["dropout_prob"]:.1%} stale-measurement dropouts.
 
 ## Labels
 
-An event is a run with LOS attenuation ≥ {lab['onset_db']} dB lasting
-≥ {lab['min_duration_ms']} ms; runs closer than {lab['min_gap_ms']} ms are merged.
+An event is a run with LOS attenuation ≥ {lab["onset_db"]} dB lasting
+≥ {lab["min_duration_ms"]} ms; runs closer than {lab["min_gap_ms"]} ms are merged.
 Onsets are refined by linear interpolation. Lead-time supervision uses
-{list(lab['lead_times_ms'])} ms.
+{list(lab["lead_times_ms"])} ms.
 
 ## Files
 
 | File | Bytes | SHA-256 |
 | --- | --- | --- |
-""" + "\n".join(
-        f"| `{name}` | {meta['bytes']} | `{meta['sha256']}` |" for name, meta in manifest["files"].items()
-    ) + """
+"""
+        + "\n".join(
+            f"| `{name}` | {meta['bytes']} | `{meta['sha256']}` |"
+            for name, meta in manifest["files"].items()
+        )
+        + """
 
 ## Intended use
 
 Training and ablating blockage predictors, and reproducing `BENCHMARK.md`.
 Not for claims about field performance. See `docs/limitations.md`.
 """
+    )
