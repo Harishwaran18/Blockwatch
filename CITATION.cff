@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use BlockWatch, please cite it as below."
+title: "BlockWatch: proactive 28 GHz mmWave blockage prediction and beam-failure avoidance"
+abstract: >-
+  An open paired-data generator for mmWave human blockage, lead-time-conditioned
+  RF-only and camera-fused predictors, and a link-level policy layer that
+  compares reactive 3GPP-style beam-failure recovery with proactive beam
+  switching and dual connectivity.
+type: software
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-05
+authors:
+  - name: "BlockWatch contributors"
+repository-code: "https://github.com/Harishwaran18/Blockwatch"
+keywords:
+  - mmWave
+  - 28 GHz
+  - blockage prediction
+  - beam management
+  - URLLC
+  - DeepSense 6G

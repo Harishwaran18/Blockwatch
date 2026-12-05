@@ -1,0 +1,39 @@
+name: External run
+description: Report a run of BlockWatch on your own data, scene or hardware.
+labels: ["external-run", "adoption"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Third-party runs are an explicit adoption criterion for BlockWatch.
+        Please report generated and real data separately.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Hardware, OS, package version, commit SHA.
+    validations:
+      required: true
+  - type: dropdown
+    id: data
+    attributes:
+      label: Data source
+      options:
+        - generated (analytic)
+        - generated (CARLA/Sionna backend)
+        - DeepSense 6G (real)
+        - own measurements
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Event TPR at 100 ms, AUC, policy interruption and RLF numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and failures
+      description: Anything that did not work as documented.

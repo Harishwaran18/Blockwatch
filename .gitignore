@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Generated artefacts (never commit datasets or large media)
+/data/
+/runs/
+/artifacts/
+*.npy
+*.npz
+*.mp4
+*.onnx
+*.gif
+!docs/assets/*.gif
+
+# OS
+.DS_Store
