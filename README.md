@@ -221,7 +221,7 @@ make data     # regenerate the benchmark dataset
 make benchmark
 ```
 
-CI runs lint, the test suite on Python 3.9–3.12, the smoke test and a wheel
+CI runs lint, the test suite on Python 3.10–3.13, the smoke test and a wheel
 build. CARLA and Sionna are optional extras and are not installed in CI.
 
 ## Citation

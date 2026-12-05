@@ -56,7 +56,7 @@ the raw per-seed rows, so tables can be re-rendered without retraining.
 `.github/workflows/ci.yml` runs:
 
 1. `ruff check` and `ruff format --check`
-2. the test suite on Python 3.9–3.12 (analytic generator, 16 episodes, no CARLA)
+2. the test suite on Python 3.10–3.13 (analytic generator, 16 episodes, no CARLA)
 3. a CPU smoke test: generate 24 episodes without camera frames, train 1 epoch,
    evaluate at 100 ms, run the reactive and proactive policies, and assert the
    pipeline produces finite metrics.
